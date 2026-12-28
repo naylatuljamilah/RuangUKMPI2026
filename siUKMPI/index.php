@@ -2,7 +2,7 @@
 include "koneksi.php";
 
 $page = isset($_GET['page']) ? $_GET['page'] : 'home';
-$halaman_allowed = array('home', 'anggota', 'kegiatan', 'absensi');
+$halaman_allowed = array('home', 'anggota', 'kegiatan', 'absensi', 'anggota_tambah');
 $is_valid_page = in_array($page, $halaman_allowed, true) && file_exists("pages/$page.php");
 
 $titles = array(
@@ -10,6 +10,7 @@ $titles = array(
     'anggota'  => 'Anggota',
     'kegiatan' => 'Kegiatan',
     'absensi'  => 'Absensi',
+    'anggota_tambah'  => 'Tambah Anggota',
 );
 if (!$is_valid_page) {
     http_response_code(404);
